@@ -1,0 +1,58 @@
+[
+  {
+    "case_number": 1,
+    "name": "Misspelled Name v. The Barista",
+    "dispute": "Customer's name written as 'Brienne' instead of 'Brianna' on the cup.",
+    "ruling": "No damages. Customer answered to the name when called.",
+    "holding": "Responding to a mangled name waives the objection."
+  },
+  {
+    "case_number": 2,
+    "name": "Oat Milk v. The Surcharge",
+    "dispute": "Is a $0.70 oat milk surcharge fair?",
+    "ruling": "Upheld, but the surcharge must be posted before ordering.",
+    "holding": "Surcharges are valid only when disclosed in advance."
+  },
+  {
+    "case_number": 3,
+    "name": "Laptop Squatter v. The Public",
+    "dispute": "One person occupied a four-seat table for six hours on one coffee.",
+    "ruling": "Squatter may stay, but must reorder every two hours.",
+    "holding": "Table time is rented, not owned. Rent is a purchase."
+  },
+  {
+    "case_number": 4,
+    "name": "Jacket on Chair v. The Standing Customer",
+    "dispute": "A jacket left on a chair to reserve a seat while the owner is in line.",
+    "ruling": "Reservation valid for five minutes only.",
+    "holding": "Seat claims by object expire quickly."
+  },
+  {
+    "case_number": 5,
+    "name": "The Grande Incident",
+    "dispute": "Customer ordered 'a grande' at a cafe that uses Small, Medium, Large.",
+    "ruling": "Barista must ask a clarifying question. Customer is not at fault.",
+    "holding": "Vocabulary confusion is the server's duty to resolve."
+  },
+  {
+    "case_number": 6,
+    "name": "Mobile Order v. The Line",
+    "dispute": "Mobile-order customer grabbed a drink while 12 people waited in line.",
+    "ruling": "Permitted, but must not make eye contact.",
+    "holding": "A different queue is a different jurisdiction."
+  },
+  {
+    "case_number": 7,
+    "name": "Speakerphone v. The Quiet Room",
+    "dispute": "A customer took a video call on speaker at a crowded cafe.",
+    "ruling": "Guilty. Sentence: headphones, effective immediately.",
+    "holding": "Shared space limits private noise."
+  },
+  {
+    "case_number": 8,
+    "name": "Free Water v. The Register",
+    "dispute": "Customer asked for a free cup of water and bought nothing.",
+    "ruling": "Granted. Water is a human right. Napkins are discretionary.",
+    "holding": "Basic water is always granted."
+  }
+]
