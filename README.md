@@ -1,23 +1,45 @@
 # Coffee Shop Court ☕⚖️
 
-A petty judicial CLI agent built for the Fly.io Hacksgiving hackathon. Adjudicates micro-disputes between patrons and baristas with absolute judicial severity and deadpan humor, citing binding precedents from `precedents.json`.
+A tiny agent that rules on petty coffee shop disputes and cites its own past rulings as binding precedent. Built for the Fly.io Hacksgiving hackathon.
 
-Designed to run locally and move to a Fly.io Sprite with zero code changes, utilizing the Sprites connector gateway for API key-less LLM operations.
+It runs on a Fly.io Sprite and talks to Gemini through the Sprites Gemini connector, so there is no API key on the machine.
 
-## Features
-- **Precedent Matching**: Searches past rulings using keyword overlap.
-- **Deadpan Rulings**: Consults Google Gemini to deliver binding micro-jurisprudence citing specific prior case numbers.
-- **Self-Updating**: Automatically appends new rulings to `precedents.json`.
-- **Sprite Ready**: All LLM interactions are isolated inside a single `call_llm(prompt)` function ready for gateway routing.
+## What it does
 
-## Usage
+1. You type a dispute: "Someone left their laptop on a table for an hour."
+2. The agent searches `precedents.json` for the most similar past cases (keyword overlap, no vector database).
+3. Gemini writes a short, deadpan ruling that must cite earlier cases in the form `Per <name>, Case #<number>`.
+4. The new ruling is saved with the next case number, so it becomes precedent for the next dispute.
 
-1. Set your local Gemini API key:
-   ```bash
-   export GEMINI_API_KEY="your-api-key"
-   ```
+Rulings build on each other. Case #11 can cite case #10, which was created minutes earlier by the same agent.
 
-2. Run a petty dispute:
-   ```bash
-   python court.py "The guy next to me is playing TikToks on speaker without headphones while taking up a four-person booth with a single iced americano."
-   ```
+## Run it on a Sprite
+
+```
+git clone https://github.com/igeboya/coffee-shop-court
+cd coffee-shop-court
+export GATEWAY_URL="https://api.sprites.dev/v1/gateway/gemini/<your-connector-id>"
+python3 court.py "Someone sat at the laptop table without ordering anything"
+```
+
+`GATEWAY_URL` comes from the Gemini connector page in the Fly.io dashboard. The Sprite name must match the connector's access policy. No API key is stored on the Sprite.
+
+## Run it locally (for testing)
+
+```
+export GEMINI_API_KEY="your-api-key"
+python3 court.py "A customer kept their laptop at the table after the cafe asked for the seat back"
+```
+
+If `GATEWAY_URL` is set, the agent uses the connector. Otherwise it uses `GEMINI_API_KEY`.
+
+## Files
+
+- `court.py`: the whole agent, standard library only (Python 3).
+- `precedents.json`: eight seed rulings. New rulings are appended here.
+
+## Notes
+
+- All model calls go through one function, `call_llm`, with retries on HTTP 429 and 503.
+- Model: `gemini-3.5-flash-lite`.
+- Precedent matching is deliberately simple. A weak match can lead to a loosely related citation, which is part of the humor.
